@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Analysis Summary Report</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            border-bottom: 2px solid #95a5a6;
+            padding-bottom: 5px;
+        }
+        h3 {
+            color: #7f8c8d;
+        }
+        .section {
+            background-color: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .stat-box {
+            display: inline-block;
+            background-color: #ecf0f1;
+            padding: 15px;
+            margin: 10px;
+            border-radius: 5px;
+            min-width: 200px;
+        }
+        .stat-label {
+            font-weight: bold;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        .stat-value {
+            font-size: 1.5em;
+            color: #2c3e50;
+            margin-top: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .correlation-item {
+            padding: 8px;
+            margin: 5px 0;
+            background-color: #ecf0f1;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Text Analysis Summary Report</h1>
+
+    <div class="section">
+        <h2>Overview</h2>
+        <div class="stat-box">
+            <div class="stat-label">Total Articles Analyzed</div>
+            <div class="stat-value">113</div>
+        </div>
+
+        <div class="stat-box">
+            <div class="stat-label">Negative Articles</div>
+            <div class="stat-value">53 (46.9%)</div>
+        </div>
+
+        <div class="stat-box">
+            <div class="stat-label">Positive Articles</div>
+            <div class="stat-value">47 (41.6%)</div>
+        </div>
+
+        <div class="stat-box">
+            <div class="stat-label">Neutral Articles</div>
+            <div class="stat-value">13 (11.5%)</div>
+        </div>
+
+    </div>
+
+    <div class="section">
+        <h2>Sentiment Analysis</h2>
+        <p>Distribution of sentiment across all analyzed articles:</p>
+        <img src="sentiment_distribution.png" alt="Sentiment Distribution">
+    </div>
+
+    <div class="section">
+        <h2>Key Metrics Statistics</h2>
+        <p>Descriptive statistics for important metrics:</p>
+<table><thead><tr><th>Metric</th><th>Mean</th><th>Median</th><th>Std Dev</th><th>Min</th><th>Max</th></tr></thead><tbody>
+                <tr>
+                    <td>POSITIVE SCORE</td>
+                    <td>25.8584</td>
+                    <td>23.0000</td>
+                    <td>16.9821</td>
+                    <td>0.0000</td>
+                    <td>79.0000</td>
+                </tr>
+
+                <tr>
+                    <td>NEGATIVE SCORE</td>
+                    <td>28.2301</td>
+                    <td>24.0000</td>
+                    <td>21.6395</td>
+                    <td>0.0000</td>
+                    <td>94.0000</td>
+                </tr>
+
+                <tr>
+                    <td>POLARITY SCORE</td>
+                    <td>0.0210</td>
+                    <td>0.0000</td>
+                    <td>0.4510</td>
+                    <td>-1.0000</td>
+                    <td>1.0000</td>
+                </tr>
+
+                <tr>
+                    <td>SUBJECTIVITY SCORE</td>
+                    <td>0.1181</td>
+                    <td>0.1114</td>
+                    <td>0.0423</td>
+                    <td>0.0132</td>
+                    <td>0.2551</td>
+                </tr>
+
+                <tr>
+                    <td>FOG INDEX</td>
+                    <td>20.8965</td>
+                    <td>20.3700</td>
+                    <td>7.1771</td>
+                    <td>14.4200</td>
+                    <td>90.0700</td>
+                </tr>
+
+                <tr>
+                    <td>AVG SENTENCE LENGTH</td>
+                    <td>23.8209</td>
+                    <td>21.9700</td>
+                    <td>18.1229</td>
+                    <td>13.0500</td>
+                    <td>200.3300</td>
+                </tr>
+</tbody></table>
+    </div>
+
+    <div class="section">
+        <h2>Metric Distributions</h2>
+        <p>Histograms showing the distribution of key metrics:</p>
+        <img src="metric_histograms.png" alt="Metric Histograms">
+
+        <h3>Box Plots</h3>
+        <p>Box plots showing metric distributions and outliers:</p>
+        <img src="metric_boxplots.png" alt="Metric Box Plots">
+    </div>
+
+    <div class="section">
+        <h2>Top Correlations</h2>
+        <p>Strongest correlations between metrics:</p>
+
+        <div class="correlation-item">
+            <strong>AVG SENTENCE LENGTH</strong> ↔ <strong>AVG NUMBER OF WORDS PER SENTENCE</strong>: 1.000
+        </div>
+
+        <div class="correlation-item">
+            <strong>AVG SENTENCE LENGTH</strong> ↔ <strong>FOG INDEX</strong>: 0.973
+        </div>
+
+        <div class="correlation-item">
+            <strong>FOG INDEX</strong> ↔ <strong>AVG NUMBER OF WORDS PER SENTENCE</strong>: 0.973
+        </div>
+
+        <div class="correlation-item">
+            <strong>COMPLEX WORD COUNT</strong> ↔ <strong>WORD COUNT</strong>: 0.960
+        </div>
+
+        <div class="correlation-item">
+            <strong>SYLLABLE PER WORD</strong> ↔ <strong>AVG WORD LENGTH</strong>: 0.945
+        </div>
+
+        <h3>Correlation Matrix</h3>
+        <img src="correlation_matrix.png" alt="Correlation Matrix">
+    </div>
+
+    <div class="section">
+        <h2>Clustering Analysis</h2>
+        <p>Articles grouped by similarity using machine learning clustering:</p>
+        <img src="cluster_visualization.png" alt="Cluster Visualization">
+    </div>
+
+    <div class="section">
+        <h2>Word Cloud</h2>
+        <p>Most frequent terms across all articles:</p>
+        <img src="word_cloud.png" alt="Word Cloud">
+    </div>
+
+    <div class="section">
+        <h2>Outlier Detection</h2>
+        <p>Articles with unusual metric values (Z-score > 3.0):</p>
+        <div class="stat-box">
+            <div class="stat-label">Outliers Detected</div>
+            <div class="stat-value">11 (9.7%)</div>
+        </div>
+    </div>
+
+</body>
+</html>
