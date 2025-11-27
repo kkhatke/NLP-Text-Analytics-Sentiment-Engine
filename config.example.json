@@ -1,0 +1,45 @@
+{
+  "_comment": "Text Analysis System Configuration File",
+  "_description": "This file contains all configurable parameters for the text analysis system. Copy this file to 'config.json' and modify as needed.",
+  
+  "_section_input_output": "=== Input/Output File Paths ===",
+  "input_excel": "Input.xlsx",
+  "_input_excel_comment": "Path to the input Excel file containing URL_ID and URL columns",
+  
+  "output_excel": "Output_completed.xlsx",
+  "_output_excel_comment": "Path to the output Excel file where analysis results will be saved",
+  
+  "articles_dir": "files",
+  "_articles_dir_comment": "Directory where scraped article text files will be saved (named as {URL_ID}.txt)",
+  
+  "reports_dir": "reports",
+  "_reports_dir_comment": "Directory where analytics reports and visualizations will be saved",
+  
+  "_section_data_paths": "=== Data File Paths ===",
+  "stopwords_dir": "data/stopwords",
+  "_stopwords_dir_comment": "Directory containing stopword files (Names, Geographic, Generic, etc.)",
+  
+  "dictionary_dir": "data/dictionaries",
+  "_dictionary_dir_comment": "Directory containing positive-words.txt and negative-words.txt for sentiment analysis",
+  
+  "_section_ml_parameters": "=== Machine Learning Parameters ===",
+  "n_clusters": 5,
+  "_n_clusters_comment": "Number of clusters for K-Means clustering (must be >= 1). Increase for more granular article grouping.",
+  
+  "n_topics": 5,
+  "_n_topics_comment": "Number of topics to extract using LDA topic modeling (must be >= 1)",
+  
+  "n_keywords_per_topic": 10,
+  "_n_keywords_per_topic_comment": "Number of keywords to extract per topic (must be >= 1)",
+  
+  "_section_analytics": "=== Analytics Parameters ===",
+  "outlier_threshold": 3.0,
+  "_outlier_threshold_comment": "Z-score threshold for outlier detection (must be > 0). Articles with Z-score > threshold are flagged as outliers. Common values: 2.5-3.5",
+  
+  "_section_logging": "=== Logging Configuration ===",
+  "log_level": "INFO",
+  "_log_level_comment": "Logging level: DEBUG, INFO, WARNING, ERROR, or CRITICAL. Use DEBUG for detailed troubleshooting.",
+  
+  "log_file": "text_analysis.log",
+  "_log_file_comment": "Path to the log file where system logs will be written"
+}
